@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pocono Cricket Club | Cricket in the Poconos</title>
+  <meta name="description" content="Pocono Cricket Club brings cricket to the Poconos—matches, practice sessions, coaching, and community. Join as a player, youth, or supporter." />
+  <meta name="theme-color" content="#0b1324" />
+
+  <style>
+    :root{
+      --bg: #0b1324;
+      --bg2:#0f1b36;
+      --card:#111c37;
+      --ink:#e7eefc;
+      --muted:#b9c6ea;
+      --line: rgba(255,255,255,.12);
+      --accent:#38bdf8;   /* sky */
+      --accent2:#22c55e;  /* green */
+      --shadow: 0 14px 40px rgba(0,0,0,.35);
+      --radius: 18px;
+      --max: 1120px;
+    }
+
+    *{ box-sizing:border-box; }
+    html,body{ margin:0; padding:0; font-family: Arial, Helvetica, sans-serif; background: radial-gradient(1200px 700px at 20% 0%, #122a66 0%, var(--bg) 60%), linear-gradient(180deg, var(--bg) 0%, #070d1a 100%); color: var(--ink); }
+    a{ color: inherit; text-decoration:none; }
+    .container{ width: min(92%, var(--max)); margin: 0 auto; }
+
+    header{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(11,19,36,.7);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding: 14px 0;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight: 800;
+      letter-spacing:.3px;
+      white-space: nowrap;
+    }
+    .logo{
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--accent), #1d4ed8);
+      box-shadow: 0 10px 24px rgba(56,189,248,.25);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight: 900;
+      color:#071021;
+    }
+
+    .links{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: .95rem;
+    }
+    .links a:hover{ color: var(--ink); }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      border: 1px solid transparent;
+      cursor:pointer;
+      transition: .18s ease;
+      user-select:none;
+      white-space: nowrap;
+    }
+    .btn-primary{
+      background: linear-gradient(135deg, var(--accent), #2563eb);
+      color: #071021;
+      box-shadow: var(--shadow);
+    }
+    .btn-primary:hover{ transform: translateY(-1px); filter: brightness(1.03); }
+    .btn-outline{
+      background: rgba(255,255,255,.04);
+      border-color: var(--line);
+      color: var(--ink);
+    }
+    .btn-outline:hover{ background: rgba(255,255,255,.08); transform: translateY(-1px); }
+
+    .hero{ padding: 56px 0 30px; }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(56,189,248,.12);
+      border: 1px solid rgba(56,189,248,.22);
+      color: #bfeaff;
+      font-weight: 800;
+      font-size: .88rem;
+      letter-spacing: .2px;
+    }
+    h1{
+      margin: 14px 0 10px;
+      font-size: clamp(2rem, 3.6vw, 3.1rem);
+      line-height: 1.12;
+    }
+    .lead{
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 1.08rem;
+      line-height: 1.65;
+      max-width: 68ch;
+    }
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap: 12px;
+    }
+    .hero-card h3{ margin: 0; font-size: 1.12rem; }
+    .hero-card p{ margin: 0; color: var(--muted); line-height: 1.6; }
+    .kv{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .pill{
+      border-radius: 14px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      background: rgba(17,28,55,.55);
+    }
+    .pill .k{ font-size: .82rem; color: #a9b7df; font-weight: 800; text-transform: uppercase; letter-spacing: .6px; }
+    .pill .v{ margin-top: 5px; font-weight: 900; font-size: 1.02rem; }
+
+    section{ padding: 44px 0; }
+    .section-title{
+      text-align:center;
+      margin: 0 0 10px;
+      font-size: 2rem;
+      letter-spacing: .2px;
+    }
+    .section-subtitle{
+      text-align:center;
+      margin: 0 auto 22px;
+      color: var(--muted);
+      max-width: 78ch;
+      line-height: 1.65;
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .card{
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: rgba(17,28,55,.6);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .card h3{ margin: 0 0 8px; }
+    .card p{ margin: 0; color: var(--muted); line-height: 1.65; }
+    .icon{
+      width: 40px; height: 40px;
+      border-radius: 14px;
+      display:flex; align-items:center; justify-content:center;
+      background: rgba(34,197,94,.12);
+      border: 1px solid rgba(34,197,94,.22);
+      margin-bottom: 10px;
+      font-size: 20px;
+    }
+
+    .schedule{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    .list{
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display:flex;
+      flex-direction:column;
+      gap: 10px;
+    }
+    .item{
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.04);
+      padding: 14px;
+      display:flex;
+      justify-content:space-between;
+      gap: 12px;
+      flex-wrap:wrap;
+    }
+    .item strong{ font-weight: 900; }
+    .item span{ color: var(--muted); }
+
+    .cta{
+      border-radius: var(--radius);
+      border: 1px solid rgba(56,189,248,.22);
+      background: radial-gradient(900px 300px at 20% 30%, rgba(56,189,248,.20), transparent 60%),
+                  linear-gradient(180deg, rgba(56,189,248,.08), rgba(255,255,255,.02));
+      padding: 22px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 14px;
+      flex-wrap:wrap;
+      box-shadow: var(--shadow);
+    }
+    .cta h3{ margin: 0; font-size: 1.25rem; }
+    .cta p{ margin: 6px 0 0; color: var(--muted); line-height: 1.55; }
+
+    .contact-grid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 14px;
+    }
+    footer{
+      border-top: 1px solid var(--line);
+      padding: 26px 0 90px;
+      color: var(--muted);
+      background: rgba(0,0,0,.2);
+    }
+
+    .mobile-join{
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      z-index: 60;
+      display: none;
+    }
+    .mobile-join .btn{ width:100%; border-radius: 14px; padding: 14px 16px; }
+
+    @media (max-width: 980px){
+      .hero-grid{ grid-template-columns: 1fr; }
+      .cards{ grid-template-columns: 1fr 1fr; }
+      .schedule{ grid-template-columns: 1fr; }
+      .contact-grid{ grid-template-columns: 1fr; }
+      .links a.hide-sm{ display:none; }
+    }
+    @media (max-width: 640px){
+      .cards{ grid-template-columns: 1fr; }
+      .mobile-join{ display:block; }
+      .links .btn-primary{ display:none; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ========= EDIT THIS LINK ========= -->
+  <!-- Paste your Google Form share URL here -->
+  <script>
+    const JOIN_FORM_URL = "https://forms.gle/YOUR_GOOGLE_FORM_LINK";
+  </script>
+  <!-- ================================ -->
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Pocono Cricket Club Home">
+        <div class="logo" aria-hidden="true">🏏</div>
+        Pocono Cricket Club
+      </a>
+
+      <nav class="links" aria-label="Primary navigation">
+        <a class="hide-sm" href="#about">About</a>
+        <a class="hide-sm" href="#programs">Programs</a>
+        <a class="hide-sm" href="#schedule">Schedule</a>
+        <a class="hide-sm" href="#contact">Contact</a>
+        <!-- Join Now (Google Form) -->
+        <a class="btn btn-primary" href="https://forms.gle/YOUR_GOOGLE_FORM_LINK" target="_blank" rel="noopener">Join Now</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="badge">Cricket in the Poconos • Matches • Practice • Community</span>
+          <h1>Play cricket. Meet great people. Build a local club tradition.</h1>
+          <p class="lead">
+            Pocono Cricket Club brings together beginners and experienced players for friendly matches,
+            structured practice, and a welcoming community—right here in the Poconos.
+          </p>
+
+          <div class="hero-actions">
+            <!-- Join Now (Google Form) -->
+            <a class="btn btn-primary" href="https://forms.gle/YOUR_GOOGLE_FORM_LINK" target="_blank" rel="noopener">🏏 Join Now</a>
+            <a class="btn btn-outline" href="#schedule">View Practice Times</a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Quick club info">
+          <div>
+            <h3>Club Snapshot</h3>
+            <p>All skill levels welcome. Gear guidance available for new players.</p>
+
+            <div class="kv" role="list">
+              <div class="pill" role="listitem">
+                <div class="k">Location</div>
+                <div class="v">Poconos, PA</div>
+              </div>
+              <div class="pill" role="listitem">
+                <div class="k">Season</div>
+                <div class="v">Spring–Fall</div>
+              </div>
+              <div class="pill" role="listitem">
+                <div class="k">Format</div>
+                <div class="v">Friendly + League</div>
+              </div>
+              <div class="pill" role="listitem">
+                <div class="k">New Players</div>
+                <div class="v">Always Welcome</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn-outline" href="#programs">See Programs</a>
+            <!-- Join Now (Google Form) -->
+            <a class="btn btn-primary" href="https://forms.gle/YOUR_GOOGLE_FORM_LINK" target="_blank" rel="noopener">Join Now</a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <h2 class="section-title">A club built for the Poconos</h2>
+        <p class="section-subtitle">
+          We’re here to grow cricket locally—creating consistent opportunities to play, learn, and compete.
+          Whether you’ve played for years or you’re holding a bat for the first time, you’ll fit in.
+        </p>
+
+        <div class="cards">
+          <article class="card">
+            <div class="icon" aria-hidden="true">🤝</div>
+            <h3>Welcoming Community</h3>
+            <p>Meet players from the region, bring friends, and enjoy a supportive team environment.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">🎯</div>
+            <h3>Skill Development</h3>
+            <p>Structured sessions focused on batting, bowling, fielding, and match awareness.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">🏆</div>
+            <h3>Matches & Competition</h3>
+            <p>Friendly matches plus the option to participate in league fixtures as the club grows.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="programs">
+      <div class="container">
+        <h2 class="section-title">Programs</h2>
+        <p class="section-subtitle">
+          Join as a player, youth participant, or supporter. We’ll help you find the best path to get involved.
+        </p>
+
+        <div class="cards">
+          <article class="card">
+            <div class="icon" aria-hidden="true">🧢</div>
+            <h3>Adult Membership</h3>
+            <p>Weekly practices, match eligibility, team selection opportunities, and club events.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">🧒</div>
+            <h3>Youth Intro (Coming Soon)</h3>
+            <p>Beginner-friendly sessions emphasizing fundamentals, movement, and safe play.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon" aria-hidden="true">🫶</div>
+            <h3>Supporters & Sponsors</h3>
+            <p>Help grow cricket in the region—support equipment, field time, and community outreach.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="schedule">
+      <div class="container">
+        <h2 class="section-title">Practice & Match Schedule</h2>
+        <p class="section-subtitle">
+          Replace times/locations when finalized.
+        </p>
+
+        <div class="schedule">
+          <div class="card">
+            <h3 style="margin:0 0 10px;">Weekly Practices</h3>
+            <ul class="list">
+              <li class="item">
+                <div>
+                  <strong>Saturday Practice</strong><br />
+                  <span>10:00 AM – 12:30 PM</span>
+                </div>
+                <div><span>Location: TBD (Poconos)</span></div>
+              </li>
+              <li class="item">
+                <div>
+                  <strong>Midweek Nets</strong><br />
+                  <span>6:00 PM – 8:00 PM</span>
+                </div>
+                <div><span>Location: TBD</span></div>
+              </li>
+            </ul>
+            <p class="note">Tip: Add a Google Calendar link later for easy updates.</p>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 10px;">Upcoming Matches</h3>
+            <ul class="list">
+              <li class="item">
+                <div>
+                  <strong>Friendly Match</strong><br />
+                  <span>Date: TBD</span>
+                </div>
+                <div><span>Opposition: TBD</span></div>
+              </li>
+              <li class="item">
+                <div>
+                  <strong>League Fixture</strong><br />
+                  <span>Date: TBD</span>
+                </div>
+                <div><span>Opposition: TBD</span></div>
+              </li>
+            </ul>
+            <p class="note">Want a “Schedule” page? I can split this into multiple pages.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta">
+          <div>
+            <h3>Ready to join Pocono Cricket Club?</h3>
+            <p>Fill out our quick Google Form and we’ll follow up with next steps.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <!-- Join Now (Google Form) -->
+            <a class="btn btn-primary" href="https://forms.gle/YOUR_GOOGLE_FORM_LINK" target="_blank" rel="noopener">Join Now</a>
+            <a class="btn btn-outline" href="#programs">Explore Programs</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title">Contact</h2>
+        <p class="section-subtitle">
+          Fastest way to join: use the Google Form. You can also add your email/WhatsApp here.
+        </p>
+
+        <div class="contact-grid">
+          <div class="card">
+            <h3 style="margin:0 0 10px;">Join Now</h3>
+            <p style="margin:0; color: var(--muted); line-height:1.65;">
+              Click below to open the membership form.
+            </p>
+            <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+              <!-- Join Now (Google Form) -->
+              <a class="btn btn-primary" href="https://forms.gle/YOUR_GOOGLE_FORM_LINK" target="_blank" rel="noopener">🏏 Open Join Form</a>
+              <a class="btn btn-outline" href="#schedule">Practice Times</a>
+            </div>
+            <p class="note">Replace placeholder contact info: club@email.com • (xxx) xxx-xxxx</p>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 10px;">Club Details</h3>
+            <p style="margin:0; color: var(--muted); line-height:1.65;">
+              <strong style="color:var(--ink);">Pocono Cricket Club</strong><br />
+              Based in the Poconos, Pennsylvania<br /><br />
+              <strong style="color:var(--ink);">Location:</strong><br />
+              Add your ground/park address once confirmed.<br />
+            </p>
+
+            <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn btn-outline" href="https://maps.google.com/?q=Poconos%2C%20PA" target="_blank" rel="noopener">Open Poconos on Maps</a>
+              <a class="btn btn-outline" href="#top">Back to Top</a>
+            </div>
+
+            <p class="note" style="margin-top:12px;">
+              Want this form embedded on-page (instead of opening a new tab)? I can do that too.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong style="color:var(--ink);">Pocono Cricket Club</strong><br />
+      Cricket in the Poconos • Practices • Matches • Community<br />
+      <span style="color:var(--muted);">© <span id="year"></span> Pocono Cricket Club. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <!-- Mobile sticky Join button -->
+  <div class="mobile-join">
+    <a class="btn btn-primary" href="https://forms.gle/YOUR_GOOGLE_FORM_LINK" target="_blank" rel="noopener">🏏 Join Now (Google Form)</a>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Optional: If you'd rather set JOIN_FORM_URL once and reuse it everywhere,
+    // replace the hardcoded hrefs above with href="" plus this script to populate them.
+    // (Left hardcoded for Dreamweaver simplicity.)
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"SportsClub",
+    "name":"Pocono Cricket Club",
+    "sport":"Cricket",
+    "areaServed":"Poconos, PA"
+  }
+  </script>
+</body>
+</html>
